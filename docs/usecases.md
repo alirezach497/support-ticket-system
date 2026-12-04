@@ -10,14 +10,15 @@
 | **Document** | `docs/usecases.md` |
 | **Author** | Amir Hossein Dehghani — Use Cases and Use Case Diagram |
 | **Team Leader** | Alireza Cheraghali |
-| **Other Members** | Mohammad Matin Khodaveusi — Activity Diagram and Conceptual Domain Model; Mohammad Mahdi Abasi — Design Document, Class Diagram and Sequence Diagram |
-| **Version** | 1.1 — 4 December 2026 |
+| **Other Members** | Mohammad Matin Khodaveusi; Mohammad Mahdi Abasi |
+| **Version** | 1.2 — 4 December 2026 |
 | **Status** | Draft for team review |
 
 ### Revision History
 
 | Version | Date | Author | Change |
 |---|---|---|---|
+| 1.2 | 2026-12-04 | Amir Hossein Dehghani | Team leader's review: simplified the Other Members row in the header table to names only, without their assigned tasks |
 | 1.1 | 2026-12-04 | Amir Hossein Dehghani | Checked against the team leader's project statement (§2.1–2.4, in Persian): all six required features and all business rules verified as covered; clarified BR-6 wording (see §7) and noted Python as the implementation language |
 | 1.0 | 2026-12-04 | Amir Hossein Dehghani | First complete version: actors, use case list, diagram, detailed specifications of the main use cases, traceability to requirements |
 
