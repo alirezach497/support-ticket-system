@@ -1,0 +1,17 @@
+@startuml
+|Requester|
+start
+repeat
+  :A-01 Enter title, description, category, priority;
+  |System|
+  backward :A-02 Show error;
+repeat while (Data valid?) is (no) not (yes)
+:A-03 Save as Open;
+|Support supervisor|
+repeat
+  :A-04 Choose agent;
+repeat while (Agent known?) is (no) not (yes)
+|System|
+:A-05 Assign and record event;
+stop
+@enduml

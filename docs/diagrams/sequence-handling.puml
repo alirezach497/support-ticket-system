@@ -1,0 +1,22 @@
+@startuml
+actor "Agent" as A
+participant ":CLI" as U
+participant ":TicketService" as S
+participant ":Repository" as R
+participant "ticket:Ticket" as T
+A -> U : Answered
+U -> S : change_status(id, ANSWERED)
+S -> R : get(id)
+R --> S : ticket
+S -> T : change_status(ANSWERED)
+alt In progress and has a note
+  T --> S : ok
+  S -> R : save(ticket)
+  S -> R : add_event(...)
+  S --> U : success
+else illegal transition or no note
+  T --> S : DomainError
+  S --> U : DomainError (nothing saved)
+  U --> A : show error
+end
+@enduml
