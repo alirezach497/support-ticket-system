@@ -1,0 +1,63 @@
+@startuml
+class CLI <<boundary>> {
+  +run(service, choice)
+}
+class TicketService <<control>> {
+  -repo : Repository
+  -clock
+  +get(id) : Ticket
+  +create(title, description, category, priority) : int
+  +assign(id, agent)
+  +change_status(id, status)
+  +reopen(id)
+  +add_note(id, author, body)
+  +queue(agent) : list
+  +open_list(agent) : list
+  +closed_list(agent) : list
+  +report(start, end) : dict
+}
+class Ticket {
+  +id : int
+  +title : str
+  +description : str
+  +category : str
+  +priority : Priority
+  +status : Status
+  +created_at : str
+  +assignee : str
+  +note_count : int
+  +ensure_editable()
+  +change_status(new)
+  +reopen()
+}
+class Repository {
+  -db : Connection
+  +add_agent(username)
+  +agent_exists(username) : bool
+  +insert_ticket(...) : int
+  +get(id) : Ticket
+  +agent_tickets(agent, statuses) : list
+  +save(ticket)
+  +add_note(...)
+  +add_event(...)
+  +events(id) : list
+  +count_by_status(start, end) : dict
+}
+enum Status {
+  OPEN
+  IN_PROGRESS
+  ANSWERED
+  CLOSED
+}
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+CLI ..> TicketService
+TicketService --> Repository
+TicketService ..> Ticket
+Repository ..> Ticket : <<create>>
+Ticket --> Status
+Ticket --> Priority
+@enduml
