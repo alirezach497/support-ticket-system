@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "کاربر" as U
+actor "کارشناس پشتیبانی" as A
+actor "مسئول پشتیبانی" as M
+rectangle "سامانه پیگیری درخواست‌ها" {
+  usecase "UC-01 ثبت درخواست" as C1
+  usecase "UC-02 تخصیص به کارشناس" as C2
+  usecase "UC-03 تغییر وضعیت" as C3
+  usecase "UC-04 ثبت یادداشت پاسخ" as C4
+  usecase "UC-05 مشاهده صف و فهرست‌ها" as C5
+  usecase "UC-06 گزارش بازه زمانی" as C6
+  usecase "UC-07 بازگشایی درخواست" as C7
+}
+U -- C1
+M -- C2
+M -- C6
+A -- C3
+A -- C4
+A -- C5
+A -- C7
+@enduml
