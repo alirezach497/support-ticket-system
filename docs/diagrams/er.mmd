@@ -1,0 +1,23 @@
+erDiagram
+  AGENT |o--o{ TICKET : assigned
+  TICKET ||--o{ REPLY_NOTE : has
+  TICKET ||--o{ TICKET_EVENT : logs
+  AGENT { text username PK }
+  TICKET { int id PK
+    text title
+    text description
+    text category
+    int priority
+    text status
+    text created_at
+    text assignee FK }
+  REPLY_NOTE { int id PK
+    int ticket_id FK
+    text author
+    text body
+    text created_at }
+  TICKET_EVENT { int id PK
+    int ticket_id FK
+    text kind
+    text detail
+    text created_at }

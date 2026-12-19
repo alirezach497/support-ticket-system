@@ -1,0 +1,11 @@
+@startuml
+package "cli" as C
+package "service" as S
+package "repository" as R
+package "models" as M
+C ..> S
+C ..> R
+C ..> M
+S ..> M
+R ..> M
+@enduml

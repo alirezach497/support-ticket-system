@@ -1,0 +1,26 @@
+@startuml
+hide methods
+class "Requester" as U
+class "Agent" as A
+class "Ticket" as T {
+  title
+  description
+  category
+  priority
+  status
+  created at
+}
+class "Reply note" as N {
+  text
+  time
+}
+class "Event" as E {
+  type
+  time
+}
+U "1" -- "0..*" T : creates
+A "0..1" -- "0..*" T : active owner
+T "1" -- "0..*" N : has
+T "1" -- "1..*" E : history
+A "1" -- "0..*" N : writes
+@enduml

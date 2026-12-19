@@ -1,0 +1,21 @@
+@startuml
+|Agent|
+start
+repeat
+  |System|
+  if (Has owner?) then (no)
+    :Reject start request;
+    stop
+  else (yes)
+  endif
+  |Agent|
+  :B-01 Start work;
+  repeat
+    :B-02 Add reply note;
+  repeat while (At least one note?) is (no) not (yes)
+  :B-03 Mark Answered;
+  :B-04 Close;
+  backward :B-05 Reopen event;
+repeat while (Reopen needed?) is (yes) not (no)
+stop
+@enduml

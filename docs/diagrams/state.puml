@@ -1,0 +1,11 @@
+@startuml
+state "Open" as O
+state "In progress" as P
+state "Answered" as A
+state "Closed" as C
+[*] --> O : create
+O --> P : start work [has owner]
+P --> A : answer [at least one note]
+A --> C : close
+C --> O : reopen
+@enduml
