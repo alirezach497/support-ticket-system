@@ -1,0 +1,10 @@
+@startuml
+actor "Agent" as A
+participant ":System" as S
+A -> S : change_status(id, IN_PROGRESS)
+S --> A : accept or reject
+A -> S : add_note(id, author, body)
+S --> A : accept or reject
+A -> S : change_status(id, ANSWERED)
+S --> A : accept or reject
+@enduml
